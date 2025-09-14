@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X 书签文件夹查看器</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <!-- 头部 -->
+        <header class="popup-header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17 3H7C5.9 3 5 3.9 5 5V21L12 18L19 21V5C19 3.9 18.1 3 17 3Z"/>
+                    </svg>
+                    <span>书签文件夹</span>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="settingsBtn" title="设置">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 8C9.79 8 8 9.79 8 12C8 14.21 9.79 16 12 16C14.21 16 16 14.21 16 12C16 9.79 14.21 8 12 8ZM19.43 12.98C19.47 12.66 19.5 12.34 19.5 12C19.5 11.66 19.47 11.34 19.43 11.02L21.54 9.37C21.73 9.22 21.78 8.95 21.66 8.73L19.66 5.27C19.54 5.05 19.27 4.97 19.05 5.05L16.56 6.05C16.04 5.65 15.48 5.32 14.87 5.07L14.49 2.42C14.46 2.18 14.25 2 14 2H10C9.75 2 9.54 2.18 9.51 2.42L9.13 5.07C8.52 5.32 7.96 5.66 7.44 6.05L4.95 5.05C4.72 4.96 4.46 5.05 4.34 5.27L2.34 8.73C2.21 8.95 2.27 9.22 2.46 9.37L4.57 11.02C4.53 11.34 4.5 11.67 4.5 12C4.5 12.33 4.53 12.66 4.57 12.98L2.46 14.63C2.27 14.78 2.21 15.05 2.34 15.27L4.34 18.73C4.46 18.95 4.73 19.03 4.95 18.95L7.44 17.95C7.96 18.35 8.52 18.68 9.13 18.93L9.51 21.58C9.54 21.82 9.75 22 10 22H14C14.25 22 14.46 21.82 14.49 21.58L14.87 18.93C15.48 18.68 16.04 18.34 16.56 17.95L19.05 18.95C19.28 19.04 19.54 18.95 19.66 18.73L21.66 15.27C21.78 15.05 21.73 14.78 21.54 14.63L19.43 12.98Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="popup-main">
+
+            <!-- 数据统计 -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📁</div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="foldersCount">-</span>
+                            <span class="stat-label">文件夹</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔖</div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="bookmarksCount">-</span>
+                            <span class="stat-label">书签</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="sync-info">
+                    <span id="lastSyncTime">正在加载...</span>
+                </div>
+            </section>
+
+            <!-- 文件夹选择器 -->
+            <section class="folder-section">
+                <div class="section-header">
+                    <h3>浏览文件夹</h3>
+                    <button class="view-all-btn" id="viewAllBtn">查看全部</button>
+                </div>
+                <div class="folder-selector">
+                    <select id="folderSelect" class="folder-dropdown">
+                        <option value="">选择文件夹...</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- 书签列表 -->
+            <section class="bookmarks-section" id="bookmarksSection">
+                <div class="section-header">
+                    <h3 id="bookmarksSectionTitle">书签列表</h3>
+                    <span class="bookmark-count" id="bookmarkCount">0</span>
+                </div>
+                <div class="bookmarks-container" id="bookmarksContainer">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">📚</div>
+                        <p>选择一个文件夹查看书签</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 快速操作 -->
+            <section class="actions-section">
+                <div class="actions-grid">
+                    <button class="action-btn secondary" id="openBookmarksBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z"/>
+                        </svg>
+                        打开书签页
+                    </button>
+                    <button class="action-btn primary" id="refreshDataBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4C7.58 4 4 7.58 4 12C4 16.42 7.58 20 12 20C15.73 20 18.84 17.45 19.73 14H17.65C16.83 16.33 14.61 18 12 18C8.69 18 6 15.31 6 12C6 8.69 8.69 6 12 6C13.66 6 15.14 6.69 16.22 7.78L13 11H20V4L17.65 6.35Z"/>
+                        </svg>
+                        更新数据
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 设置面板 -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-header">
+                <h3>设置选项</h3>
+                <button class="close-btn" id="closeSettingsBtn">×</button>
+            </div>
+            <div class="settings-content">
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>显示未分类标签</span>
+                        <div class="toggle-switch small">
+                            <input type="checkbox" id="showUncategorizedToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>标签样式</span>
+                        <select id="tagStyleSelect" class="select-input">
+                            <option value="badge">徽章样式</option>
+                            <option value="text">文本样式</option>
+                            <option value="minimal">简约样式</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 加载遮罩 -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <span class="loading-text" id="loadingText">加载中...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

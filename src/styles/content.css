@@ -1,0 +1,313 @@
+/**
+ * X 书签文件夹查看器 - 内容脚本样式
+ * 注入到 X 页面的样式，与原生界面完美融合
+ */
+
+/* 文件夹标签容器 */
+.xbf-tag-container {
+    margin: 8px 0 4px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    opacity: 0;
+    animation: xbf-fade-in 0.4s ease-out 0.1s forwards;
+}
+
+/* 徽章样式标签 */
+.xbf-tag-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    background: rgb(29, 155, 240);
+    color: white;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.xbf-tag-badge:hover {
+    background: rgb(26, 140, 216);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(29, 155, 240, 0.3);
+}
+
+.xbf-tag-badge:active {
+    transform: translateY(0);
+}
+
+/* 文本样式标签 */
+.xbf-tag-text {
+    display: inline-flex;
+    align-items: center;
+    color: rgb(83, 100, 113);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.xbf-tag-text:hover {
+    color: rgb(29, 155, 240);
+}
+
+.xbf-tag-text::before {
+    content: "📁";
+    margin-right: 4px;
+    font-size: 11px;
+}
+
+/* 简约样式标签 */
+.xbf-tag-minimal {
+    display: inline-flex;
+    align-items: center;
+    color: rgb(29, 155, 240);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(29, 155, 240, 0.1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.xbf-tag-minimal:hover {
+    background: rgba(29, 155, 240, 0.15);
+    color: rgb(26, 140, 216);
+}
+
+/* 未分类标签特殊样式 */
+.xbf-uncategorized {
+    background: rgb(113, 118, 123) !important;
+    color: white !important;
+}
+
+.xbf-uncategorized:hover {
+    background: rgb(101, 107, 112) !important;
+}
+
+.xbf-tag-text.xbf-uncategorized {
+    color: rgb(113, 118, 123) !important;
+}
+
+.xbf-tag-text.xbf-uncategorized:hover {
+    color: rgb(101, 107, 112) !important;
+}
+
+.xbf-tag-minimal.xbf-uncategorized {
+    background: rgba(113, 118, 123, 0.15) !important;
+    color: rgb(113, 118, 123) !important;
+}
+
+.xbf-tag-minimal.xbf-uncategorized:hover {
+    background: rgba(113, 118, 123, 0.2) !important;
+    color: rgb(101, 107, 112) !important;
+}
+
+/* 暗色主题适配 */
+[data-theme="dark"] .xbf-tag-text {
+    color: rgb(139, 152, 165);
+}
+
+[data-theme="dark"] .xbf-tag-text:hover {
+    color: rgb(29, 155, 240);
+}
+
+[data-theme="dark"] .xbf-uncategorized {
+    background: rgb(91, 112, 131) !important;
+}
+
+[data-theme="dark"] .xbf-uncategorized:hover {
+    background: rgb(83, 100, 113) !important;
+}
+
+[data-theme="dark"] .xbf-tag-text.xbf-uncategorized {
+    color: rgb(139, 152, 165) !important;
+}
+
+[data-theme="dark"] .xbf-tag-text.xbf-uncategorized:hover {
+    color: rgb(120, 135, 150) !important;
+}
+
+[data-theme="dark"] .xbf-tag-minimal.xbf-uncategorized {
+    background: rgba(139, 152, 165, 0.15) !important;
+    color: rgb(139, 152, 165) !important;
+}
+
+[data-theme="dark"] .xbf-tag-minimal.xbf-uncategorized:hover {
+    background: rgba(139, 152, 165, 0.2) !important;
+}
+
+/* 多个标签之间的间距 */
+.xbf-tag-container > * + * {
+    margin-left: 0;
+}
+
+/* 标签数量较多时的处理 */
+.xbf-tag-container.many-tags {
+    max-height: 60px;
+    overflow: hidden;
+    position: relative;
+}
+
+.xbf-tag-container.many-tags::after {
+    content: "...";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    padding-left: 8px;
+    color: rgb(83, 100, 113);
+    font-size: 12px;
+}
+
+/* 响应式设计 */
+@media (max-width: 500px) {
+    .xbf-tag-container {
+        margin: 6px 0 2px 0;
+        gap: 4px;
+    }
+    
+    .xbf-tag-badge {
+        font-size: 11px;
+        padding: 2px 8px;
+        max-width: 100px;
+    }
+    
+    .xbf-tag-text {
+        font-size: 12px;
+    }
+    
+    .xbf-tag-minimal {
+        font-size: 11px;
+        padding: 1px 4px;
+    }
+}
+
+/* 动画效果 */
+@keyframes xbf-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes xbf-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 为不同的标签添加延迟动画 */
+.xbf-tag-container > *:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.xbf-tag-container > *:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.xbf-tag-container > *:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.xbf-tag-container > *:nth-child(4) {
+    animation-delay: 0.25s;
+}
+
+.xbf-tag-container > *:nth-child(n+5) {
+    animation-delay: 0.3s;
+}
+
+/* 性能优化：减少重绘 */
+.xbf-tag-badge,
+.xbf-tag-text,
+.xbf-tag-minimal {
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* 无障碍支持 */
+.xbf-tag-badge:focus,
+.xbf-tag-text:focus,
+.xbf-tag-minimal:focus {
+    outline: 2px solid rgb(29, 155, 240);
+    outline-offset: 2px;
+}
+
+/* 减少动画（用户偏好） */
+@media (prefers-reduced-motion: reduce) {
+    .xbf-tag-container,
+    .xbf-tag-badge,
+    .xbf-tag-text,
+    .xbf-tag-minimal {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .xbf-tag-container {
+        opacity: 1;
+    }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+    .xbf-tag-badge {
+        border: 1px solid currentColor;
+    }
+    
+    .xbf-tag-minimal {
+        border: 1px solid rgb(29, 155, 240);
+    }
+}
+
+/* 针对 X 的特定结构优化 */
+/* 确保在推文容器内正确显示 */
+article[data-testid="tweet"] .xbf-tag-container {
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* 在引用推文中的样式调整 */
+[data-testid="tweetText"] + .xbf-tag-container {
+    margin-top: 6px;
+}
+
+/* 在用户信息下方的样式调整 */
+[data-testid="User-Name"] ~ .xbf-tag-container {
+    margin-top: 4px;
+}
+
+/* 防止与 X 原生元素冲突 */
+.xbf-tag-container {
+    z-index: 1;
+    position: relative;
+}
+
+/* 确保标签不会与时间戳重叠 */
+time ~ .xbf-tag-container {
+    margin-top: 6px;
+}
